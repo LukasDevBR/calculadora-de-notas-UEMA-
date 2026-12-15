@@ -3,7 +3,7 @@ const campoFinal = document.getElementById('campo-final');
 const resultado = document.getElementById('resultado');
 
 const fmt = (centesimos, casas = 1) => (centesimos / 100).toFixed(casas).replace('.', ',');
-// Corta em vez de arredondar: média 6,997 não pode aparecer como 7,00.
+// sem arredondar, pra 6,997 não aparecer como 7,00
 const fmtMedia = (m) => fmt(Math.floor(m + 1e-9), 2);
 
 function mostrar(tom, titulo, detalhe) {
@@ -53,5 +53,5 @@ function atualizar() {
 
 form.addEventListener('input', atualizar);
 form.addEventListener('submit', (e) => e.preventDefault());
-form.addEventListener('reset', () => setTimeout(atualizar)); // espera os campos esvaziarem
+form.addEventListener('reset', () => setTimeout(atualizar)); // espera limpar os campos
 atualizar();
