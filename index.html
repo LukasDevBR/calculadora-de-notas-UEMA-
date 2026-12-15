@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto falta? Calculadora de notas da UEMA</title>
+  <meta name="description" content="Digite suas notas e veja quanto precisa tirar para passar na UEMA, por média ou na avaliação final.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Quanto falta para passar?</h1>
+    <p>Digite as notas que já saíram e deixe as outras em branco.</p>
+
+    <form id="notas" autocomplete="off">
+      <label>1ª nota <input name="n1" inputmode="decimal" maxlength="5"></label>
+      <label>2ª nota <input name="n2" inputmode="decimal" maxlength="5"></label>
+      <label>3ª nota <input name="n3" inputmode="decimal" maxlength="5"></label>
+      <label id="campo-final" hidden>Avaliação final <input name="final" inputmode="decimal" maxlength="5"></label>
+      <button type="reset">Limpar</button>
+    </form>
+
+    <section id="resultado" aria-live="polite">
+      <p id="titulo"></p>
+      <p id="detalhe"></p>
+    </section>
+
+    <details>
+      <summary>Como a conta é feita</summary>
+      <ul>
+        <li>A média é a soma das três notas dividida por 3. Com 7,0 ou mais, você passa direto.</li>
+        <li>De 5,0 até menos de 7,0, você pode fazer a avaliação final. Abaixo de 5,0, reprova.</li>
+        <li>Na final, a conta usada é (média + final) ÷ 2, e o resultado precisa ser pelo menos 5,0.</li>
+        <li>Nas disciplinas presenciais, também é preciso ter 75% de frequência. A calculadora não confere isso.</li>
+      </ul>
+      <p>Fonte: <a href="https://www.prog.uema.br/wp-content/uploads/2024/08/Regimento-dos-Cursos-UEMA.pdf">Regimento dos Cursos de Graduação, Resolução 1816/2024</a>, artigos 118 a 123 e 129.</p>
+    </details>
+  </main>
+  <footer>Projeto de estudante, sem vínculo oficial com a UEMA. Em caso de dúvida, vale o que está no SIGUEMA.</footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #f4f6f1;
+  --texto: #1b241c;
+  --suave: #526054;
+  --borda: #8a978b;
+  --campo: #fff;
+  --neutro: #24508a;
+  --bom: #17663a;
+  --alerta: #855300;
+  --ruim: #a32626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #141914;
+    --texto: #e6ebe4;
+    --suave: #a3afa4;
+    --borda: #66736a;
+    --campo: #1d241e;
+    --neutro: #9cc3f5;
+    --bom: #7fd6a0;
+    --alerta: #f0bd62;
+    --ruim: #f59a94;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 1.0625rem/1.5 system-ui, sans-serif; }
+main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-top: clamp(2rem, 8vh, 5rem); }
+h1 { margin: 0 0 .5rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; }
+
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+label { display: grid; gap: .35rem; font-weight: 600; }
+label[hidden] { display: none; }
+#campo-final { grid-column: 1 / -1; }
+input { width: 100%; padding: .6rem; border: 2px solid var(--borda); border-radius: .4rem; background: var(--campo); color: inherit; font: 600 1.6rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
+input[aria-invalid=true] { border-color: var(--ruim); }
+button { grid-column: 1 / -1; justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--suave); font: inherit; text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--neutro); outline-offset: 2px; }
+
+#resultado { --tom: var(--neutro); min-height: 9rem; margin: 1rem 0 2rem; padding-top: 1.25rem; border-top: 2px solid var(--tom); }
+#resultado[data-tom=bom] { --tom: var(--bom); }
+#resultado[data-tom=alerta] { --tom: var(--alerta); }
+#resultado[data-tom=ruim] { --tom: var(--ruim); }
+#titulo { margin: 0; color: var(--tom); font-size: clamp(1.5rem, 5.5vw, 2.1rem); font-weight: 700; line-height: 1.2; }
+#detalhe { margin: .5rem 0 0; }
+
+summary { padding: .6rem 0; font-weight: 600; cursor: pointer; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--neutro); }
+footer { padding-block: 2rem; color: var(--suave); font-size: .9rem; }
