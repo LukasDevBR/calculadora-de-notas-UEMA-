@@ -2,6 +2,13 @@
 
 Você digita as notas que já saíram e a página mostra quanto precisa tirar nas próximas provas, por média ou na avaliação final.
 
+**[Abrir a calculadora](https://lukasdevbr.github.io/calculadora-de-notas-UEMA-/)**
+
+<p>
+  <img src="prints/falta.png" width="49%" alt="Com 6,5 na primeira nota, a página pede 7,3 em cada uma das 2 provas que faltam">
+  <img src="prints/reprovou.png" width="49%" alt="Com notas 3, 4 e 5, a página mostra Reprovado e o comentário: se lascou, até período que vem">
+</p>
+
 Feita com HTML, CSS e JavaScript, sem bibliotecas. As notas não saem do navegador.
 
 ## Regras usadas
